@@ -20,7 +20,10 @@ public:
     virtual void loop() override;
 protected:
     void updateFanSpeed();
+
+    void onConnecting() override;
 private:
     OneWire oneWire;
     DallasTemperature sensors;
+    unsigned long lastFanUpdate = 0;
 };

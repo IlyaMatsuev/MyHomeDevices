@@ -6,7 +6,9 @@ PresenceSensorControls::PresenceSensorControls() {
 }
 
 void PresenceSensorControls::onUpdate(JsonObject& payload) {
-    this->on = payload["on"];
+    if (payload["on"].is<bool>()) {
+        this->on = payload["on"];
+    }
 }
 
 bool PresenceSensorControls::isOn() {
