@@ -6,6 +6,8 @@
 
 // A press shorter than this triggers the status check
 const unsigned long STATUS_BUTTON_SHORT_PRESS_MAX_MS = 1000;
+// Holding the button this long toggles the lock on/off
+const unsigned long STATUS_BUTTON_TOGGLE_HOLD_MS = 2000;
 const unsigned long STATUS_CHECK_DURATION_MS = 2000;
 
 enum class DeviceStatus {
@@ -14,6 +16,7 @@ enum class DeviceStatus {
     Locked,
     Unlocked,
     StatusCheck,
+    StatusCheckOff,
 };
 
 struct LedColor {
@@ -38,6 +41,9 @@ struct LedColor {
         case DeviceStatus::StatusCheck:
             // White, 200ms blink interval
             return { 30, 30, 30, 200 };
+        case DeviceStatus::StatusCheckOff:
+            // Red, 200ms blink interval: device works, but the lock is turned off
+            return { 40, 0, 0, 200 };
         }
         return { 0, 0, 0, 0 };
     }

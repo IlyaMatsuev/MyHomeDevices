@@ -32,6 +32,11 @@ void DoorLockControls::lock() {
     this->lastUnlockedAt = 0;
 }
 
+void DoorLockControls::toggleOn() {
+    this->on = !this->on;
+    requestSendUpdate();
+}
+
 bool DoorLockControls::isOn() {
     return this->on;
 }

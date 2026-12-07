@@ -80,10 +80,19 @@ void DoorLockDevice::updateStatusButton() {
     if (held && !this->statusButtonHeld) {
         this->statusButtonPressedAt = millis();
     }
+    unsigned long heldMs = millis() - this->statusButtonPressedAt;
 
-    // Fire on release, so a long hold never triggers the status check
-    if (!held && this->statusButtonHeld && millis() - this->statusButtonPressedAt < STATUS_BUTTON_SHORT_PRESS_MAX_MS) {
-        this->statusCheckAt = millis();
+    // Button release
+    if (!held && this->statusButtonHeld) {
+        if (heldMs < STATUS_BUTTON_SHORT_PRESS_MAX_MS) {
+            this->statusCheckAt = millis();
+        }
+
+        // Needs to be paired, the hub's controls overwrite `on` when pairing
+        if (heldMs >= STATUS_BUTTON_TOGGLE_HOLD_MS && isPaired()) {
+            this->controlsProvider->toggleOn();
+            this->statusCheckAt = millis();
+        }
     }
 
     this->statusButtonHeld = held;
@@ -94,7 +103,7 @@ void DoorLockDevice::updateStatus() {
     if (!isPaired()) {
         signal(DeviceStatus::Connecting);
     } else if (statusCheckActive) {
-        signal(DeviceStatus::StatusCheck);
+        signal(this->controlsProvider->isOn() ? DeviceStatus::StatusCheck : DeviceStatus::StatusCheckOff);
     } else if (this->controlsProvider->isUnlocked()) {
         signal(DeviceStatus::Unlocked);
     } else {

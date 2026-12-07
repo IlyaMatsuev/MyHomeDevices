@@ -11,6 +11,7 @@ public:
 
     void onUpdate(JsonObject& payload) override;
     void lock();
+    void toggleOn();
     bool isOn();
     bool isUnlocked();
     bool unlockTimedOut();
