@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-ESP32 smart home devices built with PlatformIO and the Arduino framework. Each device under `devices/` is an independent PlatformIO project that communicates with a central hub via MQTT (using JSON payloads over PubSubClient).
+ESP32 MyHome devices built with PlatformIO and the Arduino framework. Each device under `devices/` is an independent PlatformIO project that communicates with a central hub via MQTT (using JSON payloads over PubSubClient).
 
 ## Build Commands
 
@@ -25,7 +25,7 @@ pio device monitor --baud 115200
 
 **Shared libraries** (`devices/common/`, included via `lib_extra_dirs` in each device's `platformio.ini`):
 
-- **SmartHomeDevice** — Base framework handling WiFi connection, MQTT pairing protocol, and periodic measurement/control sync. Each device creates a `SmartHomeDevice` instance with its own `MeasurementsProvider` and `ControlsProvider` implementations.
+- **MyHomeDevice** — Base framework handling WiFi connection, MQTT pairing protocol, and periodic measurement/control sync. Each device creates a `MyHomeDevice` instance with its own `MeasurementsProvider` and `ControlsProvider` implementations.
 - **Secrets** — Declares extern constants for WiFi and MQTT credentials (`secrets.h`). You must create `devices/common/Secrets/src/secrets.cpp` with actual values (not committed).
 
 **MQTT protocol flow**: Device sends pair request to `home/devices/pair` -> receives device ID and config from `home/devices/pair/reply` -> subscribes to `home/devices/{id}/controls/update` for inbound control changes -> publishes measurements to `home/devices/{id}/measurements/update` on interval -> syncs controls to `home/devices/{id}/controls/sync` on change.

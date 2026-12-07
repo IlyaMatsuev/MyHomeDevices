@@ -1,6 +1,6 @@
 # Presence Sensor
 
-Battery-friendly room presence sensor built on an ESP32 + HC-SR501 PIR. Reports motion to the smarthome hub over MQTT and spends most of its time in deep sleep.
+Battery-friendly room presence sensor built on an ESP32 + HC-SR501 PIR. Reports motion to the MyHomeHub over MQTT and spends most of its time in deep sleep.
 
 ## Build and flash
 

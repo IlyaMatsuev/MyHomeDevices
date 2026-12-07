@@ -18,11 +18,11 @@ void DoorLockDevice::setup(const gpio_num_t lockGatePin, const gpio_num_t status
 
     NetworkSettings networkSettings(NETWORK_SSID, NETWORK_PASSWORD);
     MqttSettings mqttSettings(MQTT_HOSTNAME, MQTT_PORT, MQTT_USERNAME, MQTT_PASSWORD);
-    SmartHomeDevice::setup(networkSettings, mqttSettings);
+    MyHomeDevice::setup(networkSettings, mqttSettings);
 }
 
 void DoorLockDevice::loop() {
-    SmartHomeDevice::loop();
+    MyHomeDevice::loop();
     delay(50);
 
     updateLockState();
@@ -31,7 +31,7 @@ void DoorLockDevice::loop() {
 }
 
 void DoorLockDevice::onPair(JsonObject& payload) {
-    SmartHomeDevice::onPair(payload);
+    MyHomeDevice::onPair(payload);
     // When pairing with a hub, the door must always be initially locked, no matter the state on the hub
     this->controlsProvider->lock();
     // Report the initial measurements state
@@ -39,7 +39,7 @@ void DoorLockDevice::onPair(JsonObject& payload) {
 }
 
 void DoorLockDevice::onConnecting() {
-    SmartHomeDevice::onConnecting();
+    MyHomeDevice::onConnecting();
     signal(DeviceStatus::Connecting);
 
     // Lock the door when connection with WiFi/MQTT is lost

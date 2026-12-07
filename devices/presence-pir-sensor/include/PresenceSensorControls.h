@@ -1,6 +1,6 @@
 #pragma once
 
-#include "SmartHomeDevice.h"
+#include "MyHomeDevice.h"
 
 
 class PresenceSensorControls : public ControlsProvider {

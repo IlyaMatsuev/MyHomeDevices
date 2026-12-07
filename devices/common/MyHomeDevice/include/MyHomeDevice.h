@@ -19,7 +19,7 @@ template<
     typename TControls = ControlsProvider,
     typename TMeasurements = MeasurementsProvider                                                                                         
 >
-class SmartHomeDevice {
+class MyHomeDevice {
     static_assert(std::is_base_of<ControlsProvider, TControls>::value, "TControls must extend ControlsProvider");
     static_assert(std::is_base_of<MeasurementsProvider, TMeasurements>::value, "TMeasurements must extend MeasurementsProvider");
 
@@ -27,7 +27,7 @@ public:
     std::unique_ptr<TControls> controlsProvider;
     std::unique_ptr<TMeasurements> measurementsProvider;
 
-    SmartHomeDevice(
+    MyHomeDevice(
         const char* deviceName,
         const char* deviceType,
         TControls* controlsProvider,
@@ -41,7 +41,7 @@ public:
         updateIntervalMs(updateIntervalMs),
         mqttClient(wifiClient) {}
 
-    virtual ~SmartHomeDevice() = default;
+    virtual ~MyHomeDevice() = default;
 
     virtual void setup(const NetworkSettings& networkSettings, const MqttSettings& mqttSettings);
     virtual void disableBluetooth();
@@ -89,4 +89,4 @@ private:
     String getUpdateMeasurementsTopic();
 };
 
-#include "SmartHomeDevice.tpp"
+#include "MyHomeDevice.tpp"

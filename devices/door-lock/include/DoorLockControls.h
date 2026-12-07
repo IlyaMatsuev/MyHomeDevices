@@ -1,6 +1,6 @@
 #pragma once
 
-#include "SmartHomeDevice.h"
+#include "MyHomeDevice.h"
 
 const uint64_t MIN_UNLOCK_TIMEOUT_MS = 1000;
 const uint64_t MAX_UNLOCK_TIMEOUT_MS = 30000;

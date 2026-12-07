@@ -1,7 +1,7 @@
 #pragma once
 
 #include <vector>
-#include "SmartHomeDevice.h"
+#include "MyHomeDevice.h"
 
 
 const uint8_t FAN_MAX_DUTY = 255;

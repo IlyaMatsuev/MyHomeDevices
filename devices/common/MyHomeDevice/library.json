@@ -1,18 +1,18 @@
 {
   "$schema": "https://raw.githubusercontent.com/platformio/platformio-core/develop/platformio/assets/schema/library.json",
-  "name": "SmartHomeDevice",
+  "name": "MyHomeDevice",
   "version": "1.0.0",
-  "description": "A reusable frameworks meant to manage the device connection and controls against the smart home hub",
+  "description": "A reusable frameworks meant to manage the device connection and controls against the MyHomeHub",
   "keywords": ["esp32", "iot", "mqtt"],
   "authors": [
     {
       "name": "Ilya Matsuev",
-      "email": "ilya.matsuev.personal@gmail.com",
+      "email": "ilya.matsuev.business@proton.me",
       "url": "https://github.com/IlyaMatsuev",
       "maintainer": true
     }
   ],
-  "headers": ["SmartHomeDevice.h"],
+  "headers": ["MyHomeDevice.h"],
   "dependencies": [
     {
       "owner": "knolleary",
