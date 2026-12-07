@@ -25,7 +25,9 @@ PsFansControls::PsFansControls() {
 }
  */
 void PsFansControls::onUpdate(JsonObject& payload) {
-    this->on = payload["on"];
+    if (payload["on"].is<bool>()) {
+        this->on = payload["on"];
+    }
     if (payload["speedLevels"].is<JsonObject>()) {
         JsonObject speedLevels = payload["speedLevels"];
 

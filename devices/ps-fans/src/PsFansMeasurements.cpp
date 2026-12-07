@@ -4,6 +4,7 @@
 PsFansMeasurements::PsFansMeasurements() {
     toggleIntervalUpdates(true);
     this->temperature = 0;
+    this->speedPercentage = 0;
 }
 
 float PsFansMeasurements::setTemperature(float temperature) {
