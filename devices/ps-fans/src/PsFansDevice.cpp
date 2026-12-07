@@ -28,16 +28,16 @@ void PsFansDevice::setup(const uint8_t fanPowerPin, const uint8_t tempSensorPin)
 
     NetworkSettings networkSettings(NETWORK_SSID, NETWORK_PASSWORD);
     MqttSettings mqttSettings(MQTT_HOSTNAME, MQTT_PORT, MQTT_USERNAME, MQTT_PASSWORD);
-    SmartHomeDevice::setup(networkSettings, mqttSettings);
+    MyHomeDevice::setup(networkSettings, mqttSettings);
 }
 
 void PsFansDevice::loop() {
     updateFanSpeed();
-    SmartHomeDevice::loop();
+    MyHomeDevice::loop();
 }
 
 void PsFansDevice::onConnecting() {
-    SmartHomeDevice::onConnecting();
+    MyHomeDevice::onConnecting();
 
     // Keep cooling while the WiFi/MQTT connection is down
     if (millis() - this->lastFanUpdate >= CONNECTING_FAN_UPDATE_INTERVAL_MS) {

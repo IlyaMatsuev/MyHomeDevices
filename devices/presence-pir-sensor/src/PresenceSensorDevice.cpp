@@ -5,7 +5,7 @@
 void PresenceSensorDevice::setup(const gpio_num_t motionSensorPin, const uint64_t calibrationTimeoutMs) {
     Serial.println();
 
-    SmartHomeDevice::disableBluetooth();
+    MyHomeDevice::disableBluetooth();
 
     this->motionSensorPin = motionSensorPin;
     pinMode(motionSensorPin, INPUT);
@@ -17,12 +17,12 @@ void PresenceSensorDevice::setup(const gpio_num_t motionSensorPin, const uint64_
 
     NetworkSettings networkSettings(NETWORK_SSID, NETWORK_PASSWORD);
     MqttSettings mqttSettings(MQTT_HOSTNAME, MQTT_PORT, MQTT_USERNAME, MQTT_PASSWORD);
-    SmartHomeDevice::setup(networkSettings, mqttSettings);
+    MyHomeDevice::setup(networkSettings, mqttSettings);
 }
 
 void PresenceSensorDevice::loop() {
     while (!isPaired()) {
-        SmartHomeDevice::loop();
+        MyHomeDevice::loop();
         delay(500);
     }
 
@@ -40,5 +40,5 @@ void PresenceSensorDevice::sleep(uint64_t durationMs) {
         Serial.println("Preparing to wake up on motion detection");
         esp_sleep_enable_ext0_wakeup(this->motionSensorPin, HIGH);
     }
-    SmartHomeDevice::sleep(durationMs);
+    MyHomeDevice::sleep(durationMs);
 }

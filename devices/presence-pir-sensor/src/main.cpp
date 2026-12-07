@@ -1,5 +1,5 @@
 #include <Arduino.h>
-#include "SmartHomeDevice.h"
+#include "MyHomeDevice.h"
 #include "PresenceSensorControls.h"
 #include "PresenceSensorMeasurements.h"
 #include "PresenceSensorDevice.h"

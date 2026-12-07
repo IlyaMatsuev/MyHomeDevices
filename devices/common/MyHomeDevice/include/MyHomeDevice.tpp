@@ -1,6 +1,6 @@
 #include <esp_bt.h>
 
-#include "SmartHomeDevice.h"
+#include "MyHomeDevice.h"
 
 
 static const int MQTT_CONNECT_RETRY_DELAY = 5000;
@@ -15,7 +15,7 @@ static const char* UPDATE_MEASUREMENTS_TOPIC = "home/devices/%s/measurements/upd
 
 
 template<typename TControls, typename TMeasurements>
-void SmartHomeDevice<TControls, TMeasurements>::setup(const NetworkSettings& networkSettings, const MqttSettings& mqttSettings) {
+void MyHomeDevice<TControls, TMeasurements>::setup(const NetworkSettings& networkSettings, const MqttSettings& mqttSettings) {
     this->networkSettings = networkSettings;
     this->mqttSettings = mqttSettings;
 
@@ -37,12 +37,12 @@ void SmartHomeDevice<TControls, TMeasurements>::setup(const NetworkSettings& net
 }
 
 template<typename TControls, typename TMeasurements>
-void SmartHomeDevice<TControls, TMeasurements>::disableBluetooth() {
+void MyHomeDevice<TControls, TMeasurements>::disableBluetooth() {
     esp_bt_controller_disable();
 }
 
 template<typename TControls, typename TMeasurements>
-void SmartHomeDevice<TControls, TMeasurements>::loop() {
+void MyHomeDevice<TControls, TMeasurements>::loop() {
     if (!WiFi.isConnected()) {
         connectWiFi(this->networkSettings.wifiSsid, this->networkSettings.wifiPassword);
     }
@@ -71,7 +71,7 @@ void SmartHomeDevice<TControls, TMeasurements>::loop() {
 }
 
 template<typename TControls, typename TMeasurements>
-void SmartHomeDevice<TControls, TMeasurements>::sleep(uint64_t durationMs) {
+void MyHomeDevice<TControls, TMeasurements>::sleep(uint64_t durationMs) {
     // Delay to send all MQTT messages before disconnecting
     delay(500);
 
@@ -92,7 +92,7 @@ void SmartHomeDevice<TControls, TMeasurements>::sleep(uint64_t durationMs) {
 }
 
 template<typename TControls, typename TMeasurements>
-void SmartHomeDevice<TControls, TMeasurements>::connectWiFi(const char* ssid, const char* password) {
+void MyHomeDevice<TControls, TMeasurements>::connectWiFi(const char* ssid, const char* password) {
     WiFi.begin(ssid, password);
     Serial.print("Connecting to Wi-Fi");
     while (!WiFi.isConnected()) {
@@ -105,7 +105,7 @@ void SmartHomeDevice<TControls, TMeasurements>::connectWiFi(const char* ssid, co
 }
 
 template<typename TControls, typename TMeasurements>
-void SmartHomeDevice<TControls, TMeasurements>::connectMqtt(const char* username, const char* password) {
+void MyHomeDevice<TControls, TMeasurements>::connectMqtt(const char* username, const char* password) {
     Serial.printf("\nConnecting to mqtt://%s:%d as %s\n", this->mqttSettings.hostname, this->mqttSettings.port, deviceName);
     while (!mqttClient.connected()) {
         onConnecting();
@@ -126,7 +126,7 @@ void SmartHomeDevice<TControls, TMeasurements>::connectMqtt(const char* username
 }
 
 template<typename TControls, typename TMeasurements>
-void SmartHomeDevice<TControls, TMeasurements>::onMqttMessage(String topic, JsonObject data) {
+void MyHomeDevice<TControls, TMeasurements>::onMqttMessage(String topic, JsonObject data) {
     if (topic == PAIR_REQUEST_REPLY_TOPIC) {
         // { "accepted": true, "deviceId": "xxx", "updateInterval": 10000, "message": "example" }
         if (data["accepted"]) {
@@ -155,12 +155,12 @@ void SmartHomeDevice<TControls, TMeasurements>::onMqttMessage(String topic, Json
  * Returns `true` if the device is connected to the My Home Hub, and can exchange the data
  */
 template<typename TControls, typename TMeasurements>
-bool SmartHomeDevice<TControls, TMeasurements>::isPaired() const {
+bool MyHomeDevice<TControls, TMeasurements>::isPaired() const {
     return deviceId.length() > 0;
 }
 
 template<typename TControls, typename TMeasurements>
-void SmartHomeDevice<TControls, TMeasurements>::sendPairRequest() {
+void MyHomeDevice<TControls, TMeasurements>::sendPairRequest() {
     JsonDocument request;
     request["deviceIp"] = deviceIp.toString();
     request["deviceName"] = deviceName;
@@ -178,7 +178,7 @@ void SmartHomeDevice<TControls, TMeasurements>::sendPairRequest() {
 }
 
 template<typename TControls, typename TMeasurements>
-void SmartHomeDevice<TControls, TMeasurements>::sendMeasurementsUpdate() {
+void MyHomeDevice<TControls, TMeasurements>::sendMeasurementsUpdate() {
     char requestJson[MAX_MQTT_PACKET_SIZE];
     serializeJson(measurementsProvider->getPayload(), requestJson);
     Serial.printf("Sending measurements update: %s\n", requestJson);
@@ -187,7 +187,7 @@ void SmartHomeDevice<TControls, TMeasurements>::sendMeasurementsUpdate() {
 }
 
 template<typename TControls, typename TMeasurements>
-void SmartHomeDevice<TControls, TMeasurements>::sendControlsSync() {
+void MyHomeDevice<TControls, TMeasurements>::sendControlsSync() {
     char requestJson[MAX_MQTT_PACKET_SIZE];
     serializeJson(controlsProvider->getPayload(), requestJson);
     Serial.printf("Sending controls sync: %s\n", requestJson);
@@ -199,7 +199,7 @@ void SmartHomeDevice<TControls, TMeasurements>::sendControlsSync() {
  * Called when a device is succesfully paired to a Hub, can be overriden
  */
 template<typename TControls, typename TMeasurements>
-void SmartHomeDevice<TControls, TMeasurements>::onPair(JsonObject& payload) {
+void MyHomeDevice<TControls, TMeasurements>::onPair(JsonObject& payload) {
     this->controlsProvider->onUpdate(payload);
 }
 
@@ -207,13 +207,13 @@ void SmartHomeDevice<TControls, TMeasurements>::onPair(JsonObject& payload) {
  * Called when a device is attempting to connect to WiFi or MQTT, can be overriden
  */
 template<typename TControls, typename TMeasurements>
-void SmartHomeDevice<TControls, TMeasurements>::onConnecting() {}
+void MyHomeDevice<TControls, TMeasurements>::onConnecting() {}
 
 /**
  * How many milliseconds has passed since the last attempt to send a pairing request
  */
 template<typename TControls, typename TMeasurements>
-unsigned long SmartHomeDevice<TControls, TMeasurements>::msSinceLastPairRequest() {
+unsigned long MyHomeDevice<TControls, TMeasurements>::msSinceLastPairRequest() {
     return millis() - lastPairRequest;
 }
 
@@ -221,7 +221,7 @@ unsigned long SmartHomeDevice<TControls, TMeasurements>::msSinceLastPairRequest(
  * How many milliseconds has passed since the last measurements update
  */
 template<typename TControls, typename TMeasurements>
-unsigned long SmartHomeDevice<TControls, TMeasurements>::msSinceLastUpdate() {
+unsigned long MyHomeDevice<TControls, TMeasurements>::msSinceLastUpdate() {
     return millis() - lastUpdate;
 }
 
@@ -229,7 +229,7 @@ unsigned long SmartHomeDevice<TControls, TMeasurements>::msSinceLastUpdate() {
  * Returns the MQTT topic name to update the controls. Used for receiving the controls from the My Home Hub
  */
 template<typename TControls, typename TMeasurements>
-String SmartHomeDevice<TControls, TMeasurements>::getUpdateControlsTopic() {
+String MyHomeDevice<TControls, TMeasurements>::getUpdateControlsTopic() {
     if (updateControlsTopic.length() == 0) {
         char topic[128];
         snprintf(topic, sizeof(topic), UPDATE_CONTROLS_TOPIC, deviceId.c_str());
@@ -242,7 +242,7 @@ String SmartHomeDevice<TControls, TMeasurements>::getUpdateControlsTopic() {
  * Returns the MQTT topic name to sync the controls. Used for sending the current controls to the My Home Hub
  */
 template<typename TControls, typename TMeasurements>
-String SmartHomeDevice<TControls, TMeasurements>::getSyncControlsTopic() {
+String MyHomeDevice<TControls, TMeasurements>::getSyncControlsTopic() {
     if (syncControlsTopic.length() == 0) {
         char topic[128];
         snprintf(topic, sizeof(topic), SYNC_CONTROLS_TOPIC, deviceId.c_str());
@@ -255,7 +255,7 @@ String SmartHomeDevice<TControls, TMeasurements>::getSyncControlsTopic() {
  * Returns the MQTT topic name to update the measurements. Used for sending the measurements to the My Home Hub
  */
 template<typename TControls, typename TMeasurements>
-String SmartHomeDevice<TControls, TMeasurements>::getUpdateMeasurementsTopic() {
+String MyHomeDevice<TControls, TMeasurements>::getUpdateMeasurementsTopic() {
     if (updateMeasurementsTopic.length() == 0) {
         char topic[128];
         snprintf(topic, sizeof(topic), UPDATE_MEASUREMENTS_TOPIC, deviceId.c_str());

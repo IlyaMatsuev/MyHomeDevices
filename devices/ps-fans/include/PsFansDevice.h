@@ -2,14 +2,14 @@
 
 #include <OneWire.h>
 #include <DallasTemperature.h>
-#include "SmartHomeDevice.h"
+#include "MyHomeDevice.h"
 #include "PsFansControls.h"
 #include "PsFansMeasurements.h"
 
 
-class PsFansDevice : public SmartHomeDevice<PsFansControls, PsFansMeasurements> {
+class PsFansDevice : public MyHomeDevice<PsFansControls, PsFansMeasurements> {
 public:
-    PsFansDevice(const char* deviceName, const char* deviceType) : SmartHomeDevice(
+    PsFansDevice(const char* deviceName, const char* deviceType) : MyHomeDevice(
         deviceName,
         deviceType,
         new PsFansControls(),

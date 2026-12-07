@@ -1,6 +1,6 @@
 #pragma once
 
-#include "SmartHomeDevice.h"
+#include "MyHomeDevice.h"
 #include "DoorLockControls.h"
 #include "DoorLockMeasurements.h"
 
@@ -50,9 +50,9 @@ struct LedColor {
 };
 
 
-class DoorLockDevice : public SmartHomeDevice<DoorLockControls, DoorLockMeasurements> {
+class DoorLockDevice : public MyHomeDevice<DoorLockControls, DoorLockMeasurements> {
 public:
-    DoorLockDevice(const char* deviceName, const char* deviceType, uint64_t defaultUnlockTimeout) : SmartHomeDevice(
+    DoorLockDevice(const char* deviceName, const char* deviceType, uint64_t defaultUnlockTimeout) : MyHomeDevice(
         deviceName,
         deviceType,
         new DoorLockControls(defaultUnlockTimeout),

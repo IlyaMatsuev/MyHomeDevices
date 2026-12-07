@@ -1,6 +1,8 @@
-# SmartHome Devices
+# MyHome Devices
 
-This repo contains the source code of the custom microcontroller devices for my SmartHome ecosystem.
+This repo contains the source code of the custom microcontroller devices for my MyHome ecosystem, controlled by [MyHomeHub](https://github.com/IlyaMatsuev/MyHomeHub).
+
+![My Home Banner](./docs/assets/banner.png)
 
 Each device is located under a separate folder in `/devices`, and each device has their own `.pio` file so that it can opened, compiled, and uploaded to a device via Platform IO.
 
