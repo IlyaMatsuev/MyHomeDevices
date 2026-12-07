@@ -21,7 +21,7 @@ void PsFansDevice::setup(const uint8_t fanPowerPin, const uint8_t tempSensorPin)
     this->sensors.begin();
     this->sensors.setResolution(TEMP_SENSOR_RESOLUTION);
 
-    // Run the fans at the speed for the current temperature before blocking on the WiFi/MQTT connection
+    // Start fans at the current speed until connected to WiFi
     updateFanSpeed();
 
     Serial.println();
