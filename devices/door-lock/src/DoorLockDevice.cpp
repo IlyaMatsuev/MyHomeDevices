@@ -2,9 +2,11 @@
 #include "DoorLockDevice.h"
 
 
-void DoorLockDevice::setup(const gpio_num_t lockGatePin, const gpio_num_t statusLedPin) {
+void DoorLockDevice::setup(const gpio_num_t lockGatePin, const gpio_num_t statusLedPin, const gpio_num_t statusButtonPin) {
     this->lockGatePin = lockGatePin;
     this->statusLedPin = statusLedPin;
+    this->statusButtonPin = statusButtonPin;
+    pinMode(this->statusButtonPin, INPUT_PULLUP);
 
     this->updateLockGatePin(false);
     pinMode(this->lockGatePin, OUTPUT);
@@ -24,6 +26,7 @@ void DoorLockDevice::loop() {
     delay(50);
 
     updateLockState();
+    updateStatusButton();
     updateStatus();
 }
 
@@ -72,9 +75,35 @@ void DoorLockDevice::updateLockGatePin(bool unlocked) {
     digitalWrite(this->lockGatePin, unlocked ? HIGH : LOW);
 }
 
+void DoorLockDevice::updateStatusButton() {
+    bool held = digitalRead(this->statusButtonPin) == LOW;
+    if (held && !this->statusButtonHeld) {
+        this->statusButtonPressedAt = millis();
+    }
+    unsigned long heldMs = millis() - this->statusButtonPressedAt;
+
+    // Button release
+    if (!held && this->statusButtonHeld) {
+        if (heldMs < STATUS_BUTTON_SHORT_PRESS_MAX_MS) {
+            this->statusCheckAt = millis();
+        }
+
+        // Needs to be paired, the hub's controls overwrite `on` when pairing
+        if (heldMs >= STATUS_BUTTON_TOGGLE_HOLD_MS && isPaired()) {
+            this->controlsProvider->toggleOn();
+            this->statusCheckAt = millis();
+        }
+    }
+
+    this->statusButtonHeld = held;
+}
+
 void DoorLockDevice::updateStatus() {
+    bool statusCheckActive = this->statusCheckAt > 0 && millis() - this->statusCheckAt < STATUS_CHECK_DURATION_MS;
     if (!isPaired()) {
         signal(DeviceStatus::Connecting);
+    } else if (statusCheckActive) {
+        signal(this->controlsProvider->isOn() ? DeviceStatus::StatusCheck : DeviceStatus::StatusCheckOff);
     } else if (this->controlsProvider->isUnlocked()) {
         signal(DeviceStatus::Unlocked);
     } else {
